@@ -33,6 +33,20 @@ for (let i = 0; i < 8; i++) {
 if (sourceBytes.length === 0) {
   throw new Error("entry.png is empty");
 }
+if (sourceBytes.length < 10000) {
+  throw new Error(
+    "entry.png is only " +
+      sourceBytes.length +
+      " bytes; a finished full-frame artwork must be at least 10000 bytes"
+  );
+}
+const imageWidth = sourceBytes.readUInt32BE(16);
+const imageHeight = sourceBytes.readUInt32BE(20);
+if (imageWidth === 0 || imageHeight === 0) {
+  throw new Error(
+    "entry.png declares invalid dimensions: " + imageWidth + "x" + imageHeight
+  );
+}
 
 mkdirSync(outputDir, { recursive: true });
 copyFileSync(sourcePath, destinationPath);
@@ -56,7 +70,11 @@ if (!sourceBytes.equals(destinationBytes)) {
 }
 
 console.log(
-  "First drop on his nose as the last red sock is pinned: copied entry.png (" +
+  "First drop on his nose as the last red sock is pinned (" +
+    imageWidth +
+    "x" +
+    imageHeight +
+    " concept frame): copied entry.png (" +
     sourceSize +
     " bytes) from " +
     sourcePath +

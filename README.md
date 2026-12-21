@@ -13,7 +13,10 @@ him to finish.
 
 Everything happens in one frame, with no words: the fresh laundry, the
 last clothespin going on, the first drop landing on the one spot he
-cannot ignore, and the cloud that planned it all along.
+cannot ignore, and the cloud that planned it all along. The drop on
+his nose proves the rain has started at this exact second, while the
+cloud pinching the next drop proves it was held back on purpose — the
+sky was waiting for the last sock, not just passing by.
 
 ## Run
 
@@ -23,9 +26,11 @@ node main.ts
 
 `main.ts` copies `entry.png` byte-for-byte from the bot directory to
 the output directory and verifies the copy: it checks the 8-byte PNG
-signature, that the source and destination sizes match and are
-non-zero, and that the copied bytes are identical to the source. It
-then logs the concept and the byte size.
+signature, rejects an unfinished artwork under 10000 bytes, reads the
+declared frame dimensions from the PNG header, checks that the source
+and destination sizes match, and confirms the copied bytes are
+identical to the source. It then logs the concept, its dimensions,
+and the byte size.
 
 Environment variables:
 
